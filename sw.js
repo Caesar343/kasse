@@ -1,7 +1,7 @@
 // Speichert die App beim ersten Öffnen, danach läuft sie ohne Internet.
-const CACHE = "kasse-v1";
+const CACHE = "kasse-v3";
 const FILES = ["./", "index.html"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" }))))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
   self.clients.claim();
